@@ -17,8 +17,10 @@ This charter gives the team a shared standard for decision-making and accountabi
 
 Team 102 considered the intended users, operating environment, primary function, and common failures associated with an advanced medication monitor. Based on this discussion, the team developed the following product mission statement:
 
-> Project Aurora’s mission is to support people who take daily medication by providing an reliable, easy to use, medication storage that helps organize doses, manage routine, and detects if medication is stored in the proper environment.
+> Project Aurora’s mission is to support people who take daily medication by providing a reliable, easy-to-use medication storage device that helps organize doses, manage routines, and detect whether medication is stored in the proper environment.
 
-Project Aurora will be an advanced storage device that will include LED's for alerting user to take medication, while keeping track of interaction done by user and amount of pills taken out of storage. In addition device will include a environment sensor to ensure storage is acceptable. 
+Project Aurora will be an advanced storage device that includes LEDs for alerting the user to take medication, while keeping track of the user’s interaction with the container and the amount of medication taken out of storage. In addition, the device will include an environment sensor to make sure the storage conditions are acceptable.
 
-The project will be divided into four modular subsystems: weight sensor, to detect if pill is taken out of bottle, cap open/close sensor to detect if pill bottle is opened, an alarm system(led,buzzer,etc) to remind user to take medication, and a temperature/light sensor to detect if medication is stored in right place.
+The project will be divided into four modular subsystems: a weight sensor to detect if a pill is taken out of the bottle, a cap open/close sensor to detect if the pill bottle is opened, an alarm system (LED, buzzer, etc.) to remind the user to take medication, and a temperature/light sensor to detect if the medication is stored in the right place.
+
+The four subsystems became the four boards of the final system: see the [Block Diagram](06-team-block-diagram.md) and [Final System](08-final-system.md) pages.

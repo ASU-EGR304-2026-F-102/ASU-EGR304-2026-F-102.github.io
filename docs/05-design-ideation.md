@@ -4,6 +4,15 @@ title: Ideation and Concept Generation
 
 # Ideation and Concept Generation
 
+## Updates for the final report
+
+This page was first written in September, before we had chosen what to build. For the final report we made these updates:
+
+- [Section 7, Selected design](#7-selected-design) was added. It says which ideas from this page were built as the four boards, and which parts of the concepts were not built.
+- Two sentences that said "we have not selected a concept yet" were put in the past tense and now point to Section 7.
+
+The 100 ideas, the grouping, the shortlist and the three concepts were not changed.
+
 ## Project overview
 
 Project Aurora is a smart medication storage device for adults who take several scheduled medications each day. The main users include older adults who want to manage their routine independently. Caregivers also need a simple way to refill the device, change the schedule, and check medication events.
@@ -336,7 +345,7 @@ A motor drives a removable straight cartridge along a guide. The scheduled compa
 | Expected advantage | Compact storage and separate weighing cup | Fewer pill-transfer surfaces | Straightforward layout and position references |
 | Main uncertainty | Indexing, chute flow, and hatch design | Resolving dose mass against full tray mass | Travel length, alignment, and gate design |
 
-We have not selected a final concept. The main differences to test are dispensing reliability, weight measurement, and mechanism size.
+When this comparison was written we had not selected a final concept. The main differences to test were dispensing reliability, weight measurement, and mechanism size. The design we went on to build is described in [Section 7](#7-selected-design).
 
 ### Ideas retained for later use
 
@@ -359,7 +368,7 @@ The three resulting concepts are a rotary carousel, a stationary tray with a rot
 
 The proposed refinements address those questions with an isolated weighing platform for the stationary tray and monitored pickup hatches for the two cup-based concepts. Each design also needs independent lid sensing, motion interlocks, and clear event records. The record should distinguish access, removal, missed collection, and uncertain readings because these sensors cannot confirm swallowing.
 
-We have not chosen a final design. The next step is to test the dispensing mechanisms and weight measurements using test objects, then compare the space, reliability, and build effort of each option. We will use those results to choose a concept and develop the subsystem assignments and board connections in the block-diagram work.
+At the end of this assignment we had not chosen a final design. The plan was to test the dispensing mechanisms and weight measurements using test objects, then compare the space, reliability, and build effort of each option, and to develop the subsystem assignments and board connections in the block-diagram work. What we decided is in [Section 7](#7-selected-design).
 
 ## 6. Development and verification questions
 
@@ -373,6 +382,24 @@ We have not chosen a final design. The next step is to test the dispensing mecha
 8. What level of backup operation and caregiver notification can the prototype actually demonstrate?
 
 Planned checks include the ±1 minute timing test, four schedules in one day, schedule retention after power cycling, duplicate-event rejection, removal and lid-state demonstrations, sound-and-light reminders, adjustable settings, interlock fault tests, and the full assembled-system check. We will record the results when we test the prototype.
+
+## 7. Selected design
+
+*This section was added for the final report.*
+
+The three concepts differ in how the dose is moved: a rotating carousel, a rotating shutter over a fixed tray, or a sliding cartridge. Everything else is the same in all three. The table of shared features in Section 4 lists the functions that every concept needs: sensing that the medication was removed, sensing that the cap or lid was opened, reminders with sound and light, and monitoring of the storage temperature and light.
+
+Our team has four members, and in this course each member designs, builds and programs one circuit board with its own sensing or actuation circuit. We therefore selected the part of the design that all three concepts share and built it as four boards:
+
+| Function | Ideas from our list that were built | Board in the final system | Owner |
+| --- | --- | --- | --- |
+| Reminders and status | #63 three status LEDs, #67 speaker with an amplifier, #70 periodic reminder, #71 high-brightness LED, #77 Take Dose button, #81 error LED, #83 error beeps | Reminder & Alerts (hub) | Taylor Callo |
+| Weight of the dose | #41 load cell, #42 bridge amplifier, #43 low-pass filter, #44 tare | Weight Sensing | Natalia Castillo-Diaz |
+| Cap / lid access | Ideas #46–48 were a microswitch, a reed switch and an infrared pair. The sensor we built is a photoresistor that sees the room light when the cap is off | Cap / Lid Sensing | Arya Padiyar |
+| Storage temperature and light | #51 thermistor with an op-amp, #55 high and low limits, #58 light-dependent resistor with an op-amp | Storage Environment | Sam Kholmuminov |
+| Communication between boards | #106 board heartbeat | A heartbeat line on every cable | All |
+
+The moving dose mechanism of the three concepts (carousel, shutter or cartridge), the lock and the enclosure were not built in this project. The four boards work with a normal medication bottle: the dose is weighed in a cup on the load cell, the photoresistor sits under the bottle cap, and the environment board sits where the medication is stored. The boards are connected in a hub-and-spoke layout, which is shown on the [Block Diagram](06-team-block-diagram.md) page. The finished system and how it compares with the product requirements are on the [Final System](08-final-system.md) page.
 
 ## References
 

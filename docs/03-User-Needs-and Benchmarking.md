@@ -2,7 +2,22 @@
 title: User Needs and Benchmarking
 ---
 
+# User Needs and Benchmarking
 
+To find out what users need from a medication product, we studied five products that are sold today and read what their buyers wrote about them. Every useful review comment was turned into a user need statement. The needs were then grouped, ranked and compiled into the list at the end of this page, which is the starting point for our [Product Requirements](04-Product-Requirements.md).
+
+## Updates for the Final Report
+
+This page was first written in September. For the final report we made these updates:
+
+- An introduction and a clear heading for the benchmarking part were added, so a new reader knows what the page is for.
+- The ranking of the needs is now shown as a table (number of needs at each priority in each category). The first version had a missing picture there.
+- A leftover instruction line from the assignment template was removed.
+- A new last section, [User Needs and the Final Prototype](#user-needs-and-the-final-prototype), shows which of the 100 user needs the finished prototype addresses.
+
+The benchmarking, the need statements and the priorities themselves were not changed.
+
+## Product Benchmarking
 
 #### 5. [Windtrace Automatic Pill Dispenser for Elderly with Alarm](https://www.amazon.com/dp/B0BL2BJ24F)
 
@@ -184,7 +199,6 @@ This product gave us **27 user needs: 16 explicit and 11 latent**. Explicit need
 
 **Search Results Link:**  
 https://www.amazon.com/s?k=smart+automatic+pill+dispenser+caregiver+app+remote+monitoring
-(you don't have to perform multiple searches, but sometimes different keywords reveal slightly different results)
 
 
 #### 3. [LiveFine Auto WiFi Pill Dispenser for Elderly](https://www.amazon.com/gp/aw/d/B09DMFR85D/?_encoding=UTF8&pd_rd_plhd=undefined&th=1)
@@ -464,7 +478,21 @@ The following priority scale was used:
 - **2 - Low:** Helpful improvement with less effect on core operation.
 - **1 - Nice to Have:** Adds convenience but has little effect on core performance.
 
-![Ranked user needs]
+*Table: Number of user needs at each priority, by category. The priority of every single need is in the compiled list below.*
+
+| Category | Priority 5 | Priority 4 | Priority 3 | Priority 2 | Priority 1 | Needs |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Medication Safety and Adherence | 13 | 2 | – | – | – | 15 |
+| Reminders and Status Feedback | 4 | 5 | 1 | – | – | 10 |
+| Ease of Use and Setup | 2 | 8 | 2 | – | – | 12 |
+| Accessibility | 4 | 6 | – | – | – | 10 |
+| Reliability and Accuracy | 7 | 5 | – | – | – | 12 |
+| Caregiver Support and Monitoring | 2 | 7 | 1 | – | – | 10 |
+| Scheduling and Flexibility | 1 | 5 | 4 | – | – | 10 |
+| Power and Connectivity | 2 | 3 | 3 | – | – | 8 |
+| Physical Design, Security, and Refilling | 3 | 3 | 2 | – | – | 8 |
+| Maintenance, Cost, and Support | – | – | 3 | 2 | – | 5 |
+| **All categories** | **38** | **44** | **16** | **2** | **0** | **100** |
 
 ## Compiled List of User Needs
 
@@ -619,3 +647,31 @@ After grouping similar statements and removing duplicates, the benchmarking proc
 98. The product provides reasonable value for its intended users. **Priority: 3**
 99. The product provides users access to useful troubleshooting or customer support. **Priority: 2**
 100. Parts that require routine replacement are reasonably easy to obtain and replace. **Priority: 2**
+
+## User Needs and the Final Prototype
+
+*This section was added for the final report.*
+
+The 100 needs above describe a complete product. Our prototype is the electronics of that product: four boards that remind the user, measure the weight of the dose, sense the bottle cap and watch the storage conditions. The table shows the user needs that the final prototype addresses, and how.
+
+*Table: User needs addressed by the final prototype*
+
+| Need | Priority | How the final prototype addresses it | Board | Status |
+|:-:|:-:|---|---|:-:|
+| 1. Reminds users when medication should be taken | 5 | When a dose is due the hub beeps and turns on the bright alert LED and the Ready LED | Hub | Addressed |
+| 16. Provides clear medication reminders | 5 | The reminder is a sound and a light at the same time, and the beep repeats every 5 seconds until the dose is confirmed | Hub | Addressed |
+| 17. Reminders are noticeable to the intended user | 5 | An amplified speaker and a high-brightness LED | Hub | Addressed |
+| 18. Visual method of communicating medication status | 4 | Three status LEDs: Ready, Taken and Error | Hub | Addressed |
+| 22. Status can be understood at a glance | 4 | One LED per state, each in its own color | Hub | Addressed |
+| 24. Confirms when a medication event has been completed | 4 | A confirmation chirp and the Taken LED | Hub | Addressed |
+| 40. Alerts can be recognized by users with reduced hearing | 4 | Every sound alert has a light with it | Hub | Addressed |
+| 58. Clearly indicates when a malfunction occurs | 5 | Error LED, flashing alert LED and a warning beep on the hub. The cap board also strobes its own LED on a sensor fault | Hub, Cap / Lid | Addressed |
+| 85. Core functions continue if network communication is lost | 5 | The system does not use a network at all | All | Addressed |
+| 2. Helps users determine whether a dose has already been taken | 5 | The Taken LED shows a confirmed dose, but only for 5 seconds. There is no lasting record | Hub | Partly |
+| 12. Reduces uncertainty about when medication was last accessed | 4 | The cap board senses every opening of the cap and reports it to the hub. The time of the opening is not stored | Cap / Lid | Partly |
+| 28. Uses controls that are easy to understand | 5 | One button confirms a dose. There are no settings to learn yet | Hub | Partly |
+| 55. Uses dependable electrical connections | 4 | Keyed ribbon connectors on the boards. Two boards ended up with jumper-wire connections | All | Partly |
+
+The storage environment board does not appear in this table. The product reviews mention temperature only as a safety matter of the device itself (need 95), not the conditions the medication is stored in, so no user need was written for them. That function comes from our product objective and requirement SW7 on the [Product Requirements](04-Product-Requirements.md) page.
+
+The prototype does not address the needs about schedules and correct time (for example 50, 51 and 70–79), locked or separated doses (15, 88, 92), records and caregiver monitoring (11, 49, 60–69) and backup power (80–82). What it would take to reach them is on the [Version 2.0](10-version-2.md) page.

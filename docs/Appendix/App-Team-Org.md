@@ -9,9 +9,9 @@ tags:
 
 Team 102 established the following shared goals for Project Aurora:
 
-1. Design and demonstrate a functional system that waters a small garden only when the soil requires water.
-2. Reduce unnecessary water use by using collected rainwater and stopping irrigation when the required soil-moisture level is reached.
-3. Protect the water pump from dry running, blocked tubing, and other unsafe operating conditions.
+1. Design and demonstrate a functional system that reminds the user when a dose of medication is due.
+2. Detect when medication is removed and when the container is opened, so that the user’s interaction with the medication can be tracked.
+3. Monitor the storage conditions (temperature and light) and warn the user when they are outside the safe range.
 4. Design four safe, modular PCBs that communicate reliably and operate together as one complete system.
 5. Give every team member practical experience with circuit design, PCB development, embedded programming, testing, and technical documentation.
 6. Maintain a fair workload, meet project deadlines, and produce professional work that team members can include in their engineering portfolios.

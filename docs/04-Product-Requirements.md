@@ -1,5 +1,19 @@
 # Product Requirements
 
+## Updates for the Final Report
+
+This page was first written in September for the complete product. For the final report we made these updates:
+
+- [Final Status of the Requirements](#final-status-of-the-requirements) was added: every requirement now has a status that says whether the finished prototype meets it, and why.
+- [Open Questions](#open-questions) now has an answer next to each question, with what we know after building the prototype.
+- [Scope of the Final Prototype](#scope-of-the-final-prototype) was added, to say plainly which part of the product was built.
+
+The stakeholders, the use cases and the wording of the requirements were not changed, so the status can be compared with what we first set out to do.
+
+## Scope of the Final Prototype
+
+The requirements on this page describe a complete medication dispenser with a locking mechanism, a schedule and an enclosure. In this course we built the electronics of that product as four circuit boards: reminders (hub), weight sensing, cap / lid sensing and storage environment sensing. The mechanism, the schedule settings and the enclosure were not built. The use cases below are therefore the long-term goal, not a description of the prototype. What the prototype does is on the [Final System](08-final-system.md) page.
+
 ## Objectives
 
 Project Aurora is to design and develop a smart medication storage device that will help the user safely manage their daily medications. The target is to create a reliable, easy-to-use medication storage system that will assist in maintaining medication routines while providing feedback on storage conditions.
@@ -233,9 +247,56 @@ Each requirement is also given a priority:
 
 # Open Questions
 
-- How can we create a high-quality, durable device while keeping the cost affordable?
-- How can the design be adjusted to add or remove medication from the device?
-- How can we make the device easy to refill, clean, and maintain for long-term use?
-- What range of pill sizes and shapes can the dispensing mechanism reliably handle without causing jams?
-- What temperature and light conditions should be considered unsafe for medication storage, and when should the device warn the user?
-- What should the device do if power is lost or one of the important sensors stops working?
+These are the questions we wrote down in September. The second column was added for the final report.
+
+| Question from September | What we know after building the prototype |
+| --- | --- |
+| How can we create a high-quality, durable device while keeping the cost affordable? | Still open. The prototype is four hand-assembled boards, and the course budget was $60 per team member. A product would most likely combine the four circuits on one board, which costs less and has fewer connectors that can fail. |
+| How can the design be adjusted to add or remove medication from the device? | Still open. The prototype works with a normal medication bottle and has no storage of its own. |
+| How can we make the device easy to refill, clean, and maintain for long-term use? | Still open. It depends on the enclosure, which was not built. |
+| What range of pill sizes and shapes can the dispensing mechanism reliably handle without causing jams? | Still open. No dispensing mechanism was built. |
+| What temperature and light conditions should be considered unsafe for medication storage, and when should the device warn the user? | Answered for the prototype. The storage environment board warns when the temperature is outside 15 °C to 27 °C or when its light signal is above 2.5 V. The limits are constants in its program and can be changed for a medication with other storage rules. |
+| What should the device do if power is lost or one of the important sensors stops working? | Partly answered. A sensor problem is reported: the cap board raises LID_FAULT when its sensor is unplugged or stuck, and the hub shows faults with its Error LED, the flashing alert LED and a warning beep. The cap board and the environment board also send a heartbeat, which the hub can use to tell that a board has stopped (this check is switched off in the final hub program). After a loss of power the hub starts its timer again; nothing is saved yet. |
+
+---
+
+# Final Status of the Requirements
+
+*This section was added for the final report.* The table is based on the final hardware and the final programs of the four boards.
+
+- **Built:** the function is in the finished prototype.
+- **Partly:** a part of the function is in the prototype.
+- **Not built:** the prototype does not have this function.
+
+| ID | Requirement (short) | In the final prototype | Status |
+|---|---|---|:-:|
+| PD1 | Keep doses separated and future doses unavailable | No dispensing mechanism or enclosure was built | Not built |
+| PD2 | Collect the dose without reaching into moving parts | No dispensing mechanism was built | Not built |
+| PD3 | Tray easy to remove and refill | No tray was built | Not built |
+| PD4 | 20 dispensing cycles in a row without a jam | No dispensing mechanism was built | Not built |
+| SW1 | Correct date and time; event within ±1 minute | The hub times the doses with a software counter and one fixed interval. No clock chip is in use | Not built |
+| SW2 | At least 4 medication times in one day | One repeating interval | Not built |
+| SW3 | Prevent the same dose from being dispensed twice | Nothing is dispensed | Not built |
+| SW4 | Times stay saved after power off | The interval is a constant in the program | Not built |
+| SW5 | Weight sensor detects when medication is removed | The weight board measures the load and sends the level to the hub. The "dose removed" decision is not in the final program; the user confirms a dose with the Take Dose button | Partly |
+| SW6 | Cap sensor detects when the container is opened or closed | The cap board detects open and closed, shows it on its LED and sends LID_OPEN to the hub | Built |
+| SW7 | Measure temperature and light and warn outside the safe range | The environment board measures both and raises TEMP_ALERT and LIGHT_ALERT. The hub shows the warning with the Error LED, the flashing alert LED and a beep | Built |
+| SW8 | Reminders work without an internet connection | Nothing in the system uses the internet | Built |
+| UX1 | Show the current time and whether medication is ready | The Ready LED shows that a dose is due. There is no time display | Partly |
+| UX2 | Sound and light for reminders | Speaker beep, bright alert LED and Ready LED | Built |
+| UX3 | Start a dispense with no more than 2 actions | Nothing is dispensed. Confirming a dose takes one button press | Partly |
+| UX4 | Clearly show that an error occurred | Error LED, flashing alert LED and warning beep on the hub. The cap board also strobes its own LED on a sensor fault | Built |
+| C1 | Change one medication time without resetting the others | No schedule settings | Not built |
+| C2 | Program multiple medication times in a day | No schedule settings | Not built |
+| C3 | Change the reminder volume, turn sounds on or off | No volume or sound settings | Not built |
+| M1 | Electrical connections stay connected in normal use | Keyed, shrouded ribbon connectors on the boards. Two boards ended up with jumper-wire connections in the final build | Partly |
+| M2 | Tray fits only in the correct direction | No tray was built | Not built |
+| M3 | Maintenance parts accessible without taking the device apart | No enclosure was built | Not built |
+| M4 | Basic check of controls, sensors, reminders and power before the final demonstration | Every board can be checked alone (self test, LEDs or a printout on the computer), the hub has a cable test, and the system passed the team check-off | Built |
+| SF1 | Prevent access to medication that is not due | No locking mechanism was built | Not built |
+| SF2 | Prevent accidental repeated dispensing | Nothing is dispensed | Not built |
+| SF3 | No dispensing when the tray is missing | No tray was built | Not built |
+| SF4 | Stop and warn on a dispensing error | Nothing is dispensed | Not built |
+| SF5 | No touchable powered connections or moving parts | Open boards without an enclosure | Not built |
+
+In short: of the 28 requirements, 6 are built, 4 are partly built and 18 are not built. The built ones are mostly the sensing, reminder and warning functions that the four boards were designed for. Nearly all of the 18 that are not built need the dispensing mechanism, the schedule settings or the enclosure. The changes that would meet them are on the [Version 2.0](10-version-2.md) page.
